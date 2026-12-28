@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>饼饼小窝 · 帆帆的古风换装</title>
+<style>
+:root{--red:#b65343;--red-dark:#8d3f35;--ink:#5a3a32;--soft:#9a7b72;--line:#f0d8cb;--cream:#fff8f1;--gold:#b8892b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:14px;background:linear-gradient(180deg,#f8e7ef,#f7eee4 45%,#f3e4d7);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+.app{max-width:520px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.title h1{margin:0;font-size:28px;letter-spacing:.08em;color:var(--red-dark)}
+.title p{margin:4px 0 0;font-size:13px;color:var(--soft)}
+.top-tools{display:flex;gap:8px;align-items:center}
+.player,.coin{background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:999px;padding:8px 11px;font-size:13px;font-weight:800;white-space:nowrap}
+.player input{width:54px;border:0;background:transparent;color:var(--red-dark);font-weight:900;font-size:14px;outline:none}
+.card{background:rgba(255,255,255,.76);border:1px solid rgba(255,255,255,.9);border-radius:24px;padding:16px;box-shadow:0 14px 34px rgba(126,75,55,.12);margin-bottom:14px}
+.page{display:none}.page.active{display:block}
+.stage-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.stage-head b{font-size:18px;color:var(--red-dark)}
+.tag{font-size:12px;color:var(--red-dark);background:#ffe9df;border-radius:999px;padding:6px 10px;font-weight:800}
+.stage{position:relative;width:100%;aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#fffdf8,#f4e6dc);border:1px solid #f2dfd3}
+.stage .main{width:100%;height:100%;object-fit:contain;display:block}
+.stage .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#b99d93;text-align:center;padding:24px;line-height:1.8}
+.hair-overlay{position:absolute;left:58%;top:9%;width:14%;transform:translateX(-50%) rotate(-22deg);pointer-events:none;filter:drop-shadow(0 5px 6px rgba(90,58,50,.18));transform-origin:center}
+.avatar-float{position:absolute;left:12px;top:12px;width:58px;height:58px;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 8px 16px rgba(90,58,50,.16);background:#f7eee8}
+.avatar-float img{width:100%;height:100%;object-fit:cover}
+.stats{margin-top:14px}
+.bar-row{display:grid;grid-template-columns:42px 1fr 34px;gap:9px;align-items:center;margin:10px 0;font-size:13px;font-weight:800}
+.track{height:12px;border-radius:999px;background:#eadbd2;overflow:hidden}
+.fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#e9859a,#c65b83);width:50%;transition:width .25s}
+.fill.full{background:linear-gradient(90deg,#e8bd55,#d49a2f)}
+.fill.love{background:linear-gradient(90deg,#e985b5,#b94d91)}
+.bar-value{text-align:right;color:var(--red-dark)}
+.dialogue{min-height:64px;padding:13px 14px;border-radius:18px;background:linear-gradient(135deg,#fff,#fff4eb);border:1px solid var(--line);line-height:1.75;color:#755146;font-size:14px;margin:12px 0}
+.score-line{font-size:14px;font-weight:900;color:var(--red-dark);margin:8px 2px 12px}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+button{border:1px solid rgba(151,91,72,.18);border-radius:15px;padding:11px 8px;background:linear-gradient(180deg,#fff4e8,#f2dccb);color:var(--red-dark);font-weight:900;font-size:14px;cursor:pointer}
+button.primary{background:linear-gradient(180deg,#d9826d,#bd5d4b);color:#fff;border-color:transparent}
+button.wide{width:100%;margin-top:10px;padding:14px;font-size:16px}
+.hint{font-size:12px;color:var(--soft);margin:0 0 12px;line-height:1.6}
+.face-card,.hair-card{display:flex;gap:12px;align-items:center;padding:12px;border-radius:18px;background:rgba(255,244,232,.82);border:1px solid var(--line);margin-bottom:12px}
+.face-thumb{width:72px;height:72px;border-radius:18px;overflow:hidden;background:#fff;flex:none}
+.face-thumb img{width:100%;height:100%;object-fit:cover}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.item{border:2px solid #eed8cd;border-radius:18px;padding:9px;background:rgba(255,255,255,.86)}
+.item.active{border-color:var(--red)}
+.item .thumb{width:100%;aspect-ratio:3/4;border-radius:14px;background:#f5eee8;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:8px}
+.item .thumb img{width:100%;height:100%;object-fit:contain}
+.item b{display:block;font-size:14px;color:var(--red-dark);margin-bottom:3px}
+.item .row{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.item .row button{padding:8px 5px;font-size:12px;border-radius:12px}
+.hair-card img{width:82px;height:82px;object-fit:contain;background:#fff;border-radius:14px;padding:4px;flex:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:rgba(93,55,47,.94);color:#fff;padding:10px 15px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="title"><h1>饼饼小窝</h1><p>帆帆的古风养女儿换装小游戏</p></div>
+    <div class="top-tools">
+      <label class="player">玩家<input id="playerName" maxlength="8" value="帆帆"></label>
+      <div class="coin">🪙 <span id="coinText">160</span></div>
+    </div>
+  </header>
+
+  <main id="homePage" class="page active">
+    <section class="card">
+      <div class="stage-head"><b>饼饼的今日装扮</b><span class="tag" id="outfitTag">素白襦裙 · 清雅</span></div>
+      <div class="stage" id="stage">
+        <img class="avatar-float" id="avatarFloat" src="avatar.png" alt="头像">
+        <img class="main" id="mainImg" src="bingbing.png" alt="饼饼">
+        <img class="hair-overlay" id="hairOverlay" src="hair.png" alt="发簪">
+      </div>
+      <div class="stats">
+        <div class="bar-row"><span>心情</span><div class="track"><div class="fill" id="moodFill"></div></div><span class="bar-value" id="moodValue">82</span></div>
+        <div class="bar-row"><span>饱饱</span><div class="track"><div class="fill full" id="fullFill"></div></div><span class="bar-value" id="fullValue">76</span></div>
+        <div class="bar-row"><span>好感</span><div class="track"><div class="fill love" id="loveFill"></div></div><span class="bar-value" id="loveValue">60</span></div>
+      </div>
+      <div class="dialogue" id="dialogue">帆帆你来啦，饼饼乖乖站好，等你给她换衣服。</div>
+      <div class="score-line" id="scoreLine">搭配评分还没有开始。</div>
+      <div class="actions">
+        <button onclick="feed()">🍰 桂花糕</button>
+        <button onclick="playWith()">🌸 陪她赏花</button>
+        <button onclick="takeNap()">🌙 哄她小憩</button>
+        <button onclick="scoreOutfit()">✨ 搭配评分</button>
+        <button onclick="saveScreenshot()">📷 截图说明</button>
+        <button class="primary" onclick="showPage('wardrobe')">👘 古风衣橱</button>
+      </div>
+    </section>
+  </main>
+
+  <main id="wardrobePage" class="page">
+    <section class="card">
+      <div class="stage-head"><button onclick="showPage('home')">← 返回</button><h2>古风衣橱</h2></div>
+      <p class="hint">帆帆，这里的衣服、头像、发簪都可以换成你自己的图，点上传再穿上。</p>
+      <div class="face-card">
+        <div class="face-thumb"><img id="faceThumb" src="avatar.png" alt="饼饼的脸"></div>
+        <div class="info"><b>饼饼的脸 / 头像</b><span>传完会放在首页左上角。</span><br><input type="file" id="avatarUpload" accept="image/*" hidden><button onclick="avatarUpload.click()">上传头像</button></div>
+      </div>
+      <div class="grid" id="clothGrid"></div>
+      <div class="hair-card">
+        <img id="hairThumb" src="hair.png" alt="发簪">
+        <div class="info"><b>樱花流苏发簪</b><span>发簪也能换图，戴上自动贴到头上。</span><br><input type="file" id="hairUpload" accept="image/*" hidden><button onclick="hairUpload.click()">上传发簪</button><button id="hairToggleBtn" onclick="toggleHair()">给饼饼戴上</button></div>
+      </div>
+      <button class="primary wide" onclick="showPage('home')">完成装扮，返回首页</button>
+      <button class="wide" onclick="resetGame()">重新开始</button>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+let state={mood:82,full:76,love:60,coin:160,hairOn:false,current:0};
+let clothes=[
+  {name:'素白襦裙',tag:'清雅',img:'bingbing.png'},
+  {name:'月白纱裙',tag:'温柔',img:'bingbing.png'},
+  {name:'浅粉襦裙',tag:'甜美',img:'bingbing.png'},
+  {name:'青绿长衫',tag:'灵动',img:'bingbing.png'},
+  {name:'鹅黄小袄',tag:'娇俏',img:'bingbing.png'}
+];
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1800)}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id+'Page').classList.add('active')}
+function updateBars(){moodValue.textContent=state.mood;fullValue.textContent=state.full;loveValue.textContent=state.love;coinText.textContent=state.coin;moodFill.style.width=state.mood+'%';fullFill.style.width=state.full+'%';loveFill.style.width=state.love+'%';playerName.value=state.player||'帆帆'}
+function feed(){state.full=Math.min(100,state.full+14);state.mood=Math.min(100,state.mood+4);state.love=Math.min(100,state.love+3);updateBars();dialogue.textContent='桂花糕甜甜的，饼饼开心地眯起眼睛。'}
+function playWith(){state.mood=Math.min(100,state.mood+10);state.love=Math.min(100,state.love+5);updateBars();dialogue.textContent='赏花回来，饼饼的发梢沾了花瓣香。'}
+function takeNap(){state.mood=Math.min(100,state.mood+8);state.full=Math.max(0,state.full-6);updateBars();dialogue.textContent='小憩一会儿，饼饼睡得脸颊粉粉的。'}
+function scoreOutfit(){const s=Math.min(100,60+state.love*0.3);scoreLine.textContent='搭配评分：'+Math.round(s)+' 分，'+ (s>=85?'温婉动人！':'清雅可人～');dialogue.textContent='帆帆配的这身，饼饼很喜欢。'}
+function saveScreenshot(){toast('手机上直接截屏即可保存～')}
+function toggleHair(){state.hairOn=!state.hairOn;hairOverlay.style.display=state.hairOn?'block':'none';hairToggleBtn.textContent=state.hairOn?'取下':'给饼饼戴上';toast(state.hairOn?'发簪戴好啦':'发簪取下了')}
+function resetGame(){location.reload()}
+function renderGrid(){clothGrid.innerHTML=clothes.map((c,i)=>`<div class="item ${i===state.current?'active':''}"><div class="thumb"><img src="${c.img}"></div><b>${c.name}</b><span>${c.tag}</span><div class="row"><button onclick="wear(${i})">穿上</button><button onclick="uploadCloth(${i})">换图</button></div></div>`).join('')}
+function wear(i){state.current=i;mainImg.src=clothes[i].img;outfitTag.textContent=clothes[i].name+' · '+clothes[i].tag;renderGrid();toast('换上'+clothes[i].name)}
+function uploadCloth(i){const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{clothes[i].img=r.result;if(state.current===i)mainImg.src=r.result;renderGrid()};r.readAsDataURL(f)};inp.click()}
+avatarUpload.onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{avatarFloat.src=r.result;faceThumb.src=r.result;toast('头像换好啦')};r.readAsDataURL(f)};
+hairUpload.onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{hairOverlay.src=r.result;hairThumb.src=r.result;toast('发簪换好啦')};r.readAsDataURL(f)};
+updateBars();renderGrid();hairOverlay.style.display='none';
+</script>
+</body>
+</html>
