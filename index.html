@@ -139,9 +139,9 @@ button.wide{width:100%;margin-top:10px;padding:14px;font-size:16px}
 let state={mood:82,full:76,love:60,coin:160,hairOn:false,current:0};
 let clothes=[
   {name:'素白襦裙',tag:'清雅',img:'63.jpeg'},
-  {name:'浅粉襦裙',tag:'甜美',img:'62.jpeg'},
+  {name:'浅粉襦裙',tag:'甜美',img:'60.jpeg'},
   {name:'月白纱裙',tag:'温柔',img:'61.jpeg'},
-  {name:'大红嫁衣',tag:'华贵',img:'60.jpeg'}
+  {name:'大红嫁衣',tag:'华贵',img:'62.jpeg'}
 ];
 const playerName=document.getElementById('playerName');
 const coinText=document.getElementById('coinText');
@@ -166,15 +166,7 @@ const hairInput=document.getElementById('hairInput');
 
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1800)}
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id+'Page').classList.add('active')}
-function updateBars(){
-  moodValue.textContent=state.mood;
-  fullValue.textContent=state.full;
-  loveValue.textContent=state.love;
-  coinText.textContent=state.coin;
-  moodFill.style.width=state.mood+'%';
-  fullFill.style.width=state.full+'%';
-  loveFill.style.width=state.love+'%';
-}
+function updateBars(){moodValue.textContent=state.mood;fullValue.textContent=state.full;loveValue.textContent=state.love;coinText.textContent=state.coin;moodFill.style.width=state.mood+'%';fullFill.style.width=state.full+'%';loveFill.style.width=state.love+'%'}
 function feed(){state.full=Math.min(100,state.full+14);state.mood=Math.min(100,state.mood+4);state.love=Math.min(100,state.love+3);updateBars();dialogue.textContent='桂花糕甜甜的，饼饼开心地眯起眼睛。'}
 function playWith(){state.mood=Math.min(100,state.mood+10);state.love=Math.min(100,state.love+5);updateBars();dialogue.textContent='赏花回来，饼饼的发梢沾了花瓣香。'}
 function takeNap(){state.mood=Math.min(100,state.mood+8);state.full=Math.max(0,state.full-6);updateBars();dialogue.textContent='小憩一会儿，饼饼睡得脸颊粉粉的。'}
