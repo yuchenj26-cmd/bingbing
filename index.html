@@ -96,6 +96,7 @@ button.wide{width:100%;margin-top:10px;padding:14px;font-size:16px}
         <button onclick="takeNap()">🌙 哄她小憩</button>
         <button onclick="scoreOutfit()">✨ 搭配评分</button>
         <button onclick="saveScreenshot()">📷 截图说明</button>
+        <button onclick="toggleMusic()">🎵 音乐</button>
         <button class="primary" onclick="showPage('wardrobe')">👘 古风衣橱</button>
       </div>
     </section>
@@ -164,6 +165,15 @@ const hairToggleBtn=document.getElementById('hairToggleBtn');
 const avatarInput=document.getElementById('avatarInput');
 const hairInput=document.getElementById('hairInput');
 
+let musicOn=false;
+const bgm=new Audio('music.mp3');
+bgm.loop=true;
+bgm.volume=0.6;
+
+function toggleMusic(){
+  if(musicOn){bgm.pause();musicOn=false;toast('音乐暂停了')}
+  else{bgm.play();musicOn=true;toast('音乐开始循环播放～')}
+}
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1800)}
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id+'Page').classList.add('active')}
 function updateBars(){moodValue.textContent=state.mood;fullValue.textContent=state.full;loveValue.textContent=state.love;coinText.textContent=state.coin;moodFill.style.width=state.mood+'%';fullFill.style.width=state.full+'%';loveFill.style.width=state.love+'%'}
